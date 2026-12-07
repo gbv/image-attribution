@@ -40,6 +40,12 @@ or include the library file the old way:
 require_once 'src/image-attribution.php';
 ~~~
 
+Set a user-agent for your request (required by APIs of Wikimedia Foundation's wikis), see [this](https://www.mediawiki.org/wiki/API:Etiquette/en#The_User-Agent_header) for more information.
+
+~~~php
+ini_set('imageattribution.user_agent', 'MyCoolTool/1.1 (https://example.org/MyCoolTool/; MyCoolTool@example.org) UsedBaseLibrary/1.4');
+~~~
+
 Then make use of the function `commons_image_attribution`:
 
 ~~~php
