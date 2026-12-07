@@ -36,11 +36,18 @@ function commons_image_attribution($file) {
         $query['grnnamespace'] = '6';
         $query['grnlimit']     = '1';
     }
-
+    
     // just use plain old file_get_contents
+    if (empty(ini_get('imageattribution.user_agent')))
+    {
+        error_log('Warning: User agent for use of image-attribution requests not set, Wikimedia wikis\' APIs are likely going to reject your request. Set a user agent with "ini_set(\'imageattribution.user_agent\', \'Your Application\'s Identification\');" See https://www.mediawiki.org/wiki/API:Etiquette/en#The_User-Agent_header for more information on how to pick a proper value.');
+    } else {
+        $options = array('http' => array('user_agent' => ini_get('imageattribution.user_agent')));
+        $context  = stream_context_create($options);
+    }
     $url = $baseURL.'?'.http_build_query($query);
     try {
-        $json = @file_get_contents($url);
+        $json = @file_get_contents($url, false, $context ?? null);
         $data = @json_decode($json,true);
         $data = array_values($data['query']['pages'])[0];
         if (!isset($data['missing']) && isset($data['imageinfo'])) {
